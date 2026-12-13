@@ -123,6 +123,7 @@ class SemanticWorkerClient:
             if not response.get("ok"):
                 error = response.get("error") or "Unknown semantic worker error"
                 error_type = response.get("error_type") or "Error"
+                self._stop_locked()
                 raise SemanticWorkerError(f"{error_type}: {error}")
 
             self._schedule_idle_stop_locked()
